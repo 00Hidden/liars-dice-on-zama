@@ -34,3 +34,7 @@ web/tsconfig.tsbuildinfo
 
 # Owner's raw video recordings
 *.mov
+
+# Local asset folders that are not part of the app
+web/public/assets/decor
+web/public/assets/models
