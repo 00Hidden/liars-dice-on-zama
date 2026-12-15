@@ -1,0 +1,45 @@
+:root {
+  --jelly-red: #ff3a2e;
+  --pip-white: #fdfdf8;
+  --lawn-base: #2f4d16;
+  --lawn-deep: #1d2c11;
+  --sun: #ffd7a0;
+  --cup-teal: #3fd0c4;
+  --ui-cream: #f6f1de;
+  --pill: #10221b;
+  --focus: #ffd36b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--lawn-deep);
+  color: var(--ui-cream);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--ui-cream);
+}

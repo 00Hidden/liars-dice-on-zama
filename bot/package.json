@@ -1,0 +1,32 @@
+{
+  "name": "liars-dice-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot opponent for Liar's Dice on Zama (spec 006): an ordinary second player with its own wallet.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx --env-file=../.env src/main.ts",
+    "build": "node build.mjs",
+    "start": "node dist/main.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && fly deploy --config fly.toml"
+  },
+  "dependencies": {
+    "@zama-fhe/relayer-sdk": "0.4.5",
+    "jose": "6.2.19",
+    "viem": "2.57.16"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.1.17",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

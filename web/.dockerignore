@@ -1,0 +1,14 @@
+node_modules
+.next
+coverage
+playwright-report
+test-results
+tests
+*.log
+.env
+.env.local
+.env.development*
+# Large source assets that the app does not serve
+public/assets/models
+public/assets/decor
+public/assets/guest.glb

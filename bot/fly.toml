@@ -1,0 +1,28 @@
+# Bot opponent (spec 006 research R8): one always-on machine. Secrets (fly secrets):
+# BOT_PRIVATE_KEY, SEPOLIA_RPC_URL, WEB_ORIGIN.
+app = "liars-dice-zama-bot"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8787"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "60s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

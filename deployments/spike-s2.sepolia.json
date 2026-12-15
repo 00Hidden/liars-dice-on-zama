@@ -1,0 +1,21 @@
+{
+  "network": "sepolia",
+  "measuredAt": "2026-11-19T18:51:08.328Z",
+  "wrapper": "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
+  "underlying": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0",
+  "underlyingDecimals": 6,
+  "wrapperDecimals": 6,
+  "rate": "1",
+  "spikeContract": "0x17ecaC840a6Deb64C4232F261D34a6cC6E20545d",
+  "wrapGas": "923533",
+  "pullGas": "1617764",
+  "pullWithinBalance": {
+    "flag": true,
+    "moved": "50000000"
+  },
+  "pullAboveBalance": {
+    "flag": false,
+    "moved": "0"
+  },
+  "pass": true
+}

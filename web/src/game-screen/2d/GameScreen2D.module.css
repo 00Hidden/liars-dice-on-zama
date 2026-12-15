@@ -1,0 +1,140 @@
+.screen {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  gap: 20px;
+  line-height: 1.5;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  margin: 0;
+}
+
+.meta {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.table {
+  background: radial-gradient(ellipse at center, #2f4d16 0%, #1d2c11 80%);
+  border: 1px solid rgba(246, 241, 222, 0.18);
+  border-radius: 24px;
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.side {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.dice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 56px;
+  align-items: center;
+}
+
+.die {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: var(--jelly-red);
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  padding: 8px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pip-white);
+  place-self: center;
+}
+
+.covered {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #0b1712;
+  border: 2px dashed rgba(246, 241, 222, 0.35);
+}
+
+.bid {
+  font-size: 20px;
+}
+
+.status {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.button,
+.face {
+  background: #0b1712;
+  border: 1px solid rgba(246, 241, 222, 0.35);
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--ui-cream);
+  color: #10221b;
+  border-color: var(--ui-cream);
+}
+
+.face[aria-pressed="true"] {
+  background: var(--ui-cream);
+  color: #10221b;
+}
+
+.button:disabled,
+.face:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.quantity {
+  min-width: 2.5em;
+  text-align: center;
+  font-size: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .die {
+    animation: land 260ms ease-out;
+  }
+}
+
+@keyframes land {
+  from {
+    transform: translateY(-8px) rotate(-8deg);
+    opacity: 0;
+  }
+}

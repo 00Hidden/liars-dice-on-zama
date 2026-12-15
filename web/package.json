@@ -1,0 +1,49 @@
+{
+  "name": "liars-dice-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "sync-contract": "node scripts/sync-contract.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.2",
+    "@privy-io/react-auth": "3.51.3",
+    "@privy-io/wagmi": "4.0.20",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@tanstack/react-query": "5.107.1",
+    "@zama-fhe/relayer-sdk": "0.4.5",
+    "next": "16.4.5",
+    "postprocessing": "6.39.6",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "three": "0.187.0",
+    "viem": "2.57.16",
+    "wagmi": "3.7.11"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.5",
+    "@types/react": "19.1.17",
+    "@types/react-dom": "19.1.11",
+    "@types/three": "0.187.0",
+    "eslint": "10.15.0",
+    "eslint-config-next": "16.4.5",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

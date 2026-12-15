@@ -1,0 +1,377 @@
+/* Opponent choice, variant B (owner design 2026-12-15): two poker chips over the intro's last
+   frame, blurred. */
+.main {
+  --ink: #1b120c;
+  --paper: #f8f1df;
+  --red: #c8261f;
+  --felt: #1f3a2b;
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--ink);
+  color: #f3e7cc;
+  padding: 72px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: blurIn 0.9s ease forwards;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 18, 12, 0.5);
+  animation: shadeIn 0.9s ease forwards;
+}
+
+@keyframes blurIn {
+  from {
+    filter: blur(0);
+    transform: scale(1);
+  }
+  to {
+    filter: blur(16px);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.head,
+.notes,
+.chips,
+.account,
+.wait {
+  position: relative;
+  animation: rise 0.7s ease 0.35s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop img,
+  .backdrop::after,
+  .head,
+  .notes,
+  .chips,
+  .account,
+  .wait {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+}
+
+.wait {
+  margin: auto;
+  padding: 14px 22px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 4px 5px 0 var(--ink);
+  font-weight: 600;
+}
+
+.account {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 4px 0 var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logout {
+  height: 32px;
+  padding: 0 12px;
+  background: transparent;
+  border: 2px dashed var(--ink);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.head {
+  text-align: center;
+  display: grid;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.sub {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 24px;
+  color: #e9dcbd;
+}
+
+.notes {
+  width: min(720px, 100%);
+  display: grid;
+  gap: 10px;
+}
+
+.notes:empty {
+  display: none;
+}
+
+.note {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 4px 5px 0 var(--ink);
+  line-height: 1.45;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.note p {
+  margin: 0;
+}
+
+.noteButton {
+  height: 40px;
+  padding: 0 16px;
+  background: var(--red);
+  color: #fbf3df;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.busy {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  color: #ffd36b;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.error {
+  margin: 0;
+  padding: 10px 14px;
+  background: #fbe3df;
+  color: #7d1712;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 48px 120px;
+}
+
+.col {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* A poker chip: a coloured disc, a dashed cream edge, a paper face. */
+.chip {
+  width: 280px;
+  height: 280px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.red {
+  background: var(--red);
+  box-shadow:
+    0 10px 0 #7d1712,
+    0 10px 0 3px var(--ink);
+}
+
+.green {
+  background: var(--felt);
+  box-shadow:
+    0 10px 0 #10221b,
+    0 10px 0 3px var(--ink);
+}
+
+.chip:hover:not(:disabled) {
+  transform: translateY(-4px) rotate(-3deg);
+}
+
+.chip:active:not(:disabled) {
+  transform: translateY(8px);
+  box-shadow: 0 2px 0 3px var(--ink);
+}
+
+.chip:disabled {
+  cursor: wait;
+  filter: saturate(0.55) brightness(0.85);
+}
+
+.ring {
+  width: 236px;
+  height: 236px;
+  border-radius: 50%;
+  border: 14px dashed var(--paper);
+  display: grid;
+  place-items: center;
+}
+
+.face {
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 14px;
+}
+
+.icon {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chipName {
+  font-family: var(--font-display), serif;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.chipNote {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--felt);
+  text-align: center;
+}
+
+.chipNoteRed {
+  color: #8f1a15;
+}
+
+.desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pill {
+  height: 36px;
+  padding: 0 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill[aria-pressed="true"] {
+  background: var(--red);
+  color: #fbf3df;
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+@media (max-width: 560px) {
+  .main {
+    padding-top: 84px;
+  }
+  .chip {
+    width: 220px;
+    height: 220px;
+  }
+  .ring {
+    width: 184px;
+    height: 184px;
+    border-width: 11px;
+  }
+  .face {
+    width: 134px;
+    height: 134px;
+  }
+  .chipName {
+    font-size: 28px;
+  }
+}

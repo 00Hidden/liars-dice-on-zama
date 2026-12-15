@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+artifacts/
+cache/
+typechain-types/
+.vercel/
+.turbo/
+
+# misc
+.DS_Store
+*.log
+
+# contracts (Hardhat)
+contracts/types/
+contracts/fhevmTemp/
+contracts/deployments/
+
+# web (Next.js)
+web/test-results/
+web/playwright-report/
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
+
+# Owner's raw video recordings
+*.mov

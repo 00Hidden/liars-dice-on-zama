@@ -1,0 +1,15 @@
+{
+  "chainId": 11155111,
+  "LiarsDice": {
+    "address": "0xdd95901D101eAa8A9BFCF97dBa655114a7d89DBF",
+    "deployBlock": 12340862,
+    "txHash": "0x8797f001e68b8b0dd9ee12b6512a06614d192283310e6de4e28f84c5c473890d",
+    "deployedAt": "2026-12-15T05:42:40.821Z"
+  },
+  "StakeToken": {
+    "address": "0x4E7B06D78965594eB5EF5414c357ca21E1554491",
+    "symbol": "cUSDTMock",
+    "underlying": "0xa7dA08FafDC9097Cc0E7D4f113A61e31d7e8e9b0",
+    "decimals": 6
+  }
+}
